@@ -3,6 +3,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import "@fontsource-variable/inter/index.css";
 import "./globals.css";
 import "./dashboard.css";
+import "./analysis.css";
 
 export const metadata: Metadata = {
   title: "EuroVote · MEP voting behavior",

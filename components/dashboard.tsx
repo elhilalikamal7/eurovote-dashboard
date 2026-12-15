@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import {
-  ArrowRight, ArrowUpRight, CalendarDays, ChevronLeft, ChevronRight, Download,
+  ArrowRight, ArrowUpRight, CalendarDays, ChartColumn, ChevronLeft, ChevronRight, Download,
   Layers3, LayoutGrid, ListFilter, Search, UsersRound,
 } from "lucide-react";
 import {
@@ -14,6 +14,8 @@ import { Comparison, Delta, Distribution, StatCards, Trends, type Selection } fr
 import { Methodology, Picker } from "./controls";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
+import { NotebookAnalysis } from "./analysis";
+import { analysis, analysisCsv, scopes, type Scope } from "@/lib/analysis";
 
 const pages = [
   { name: "Overview", icon: LayoutGrid, title: "MEP voting behavior",
@@ -22,6 +24,8 @@ const pages = [
     description: "Compare voting patterns across groups before and after 24 February 2022." },
   { name: "Vote explorer", icon: ListFilter, title: "Vote explorer",
     description: "Search roll calls and follow a vote to its original record on HowTheyVote." },
+  { name: "Analysis", icon: ChartColumn, title: "Voting analysis",
+    description: "Notebook results before and after 24 February 2022, using broader topic definitions than Overview." },
 ];
 const topicOptions = {all: "All topics", Energy: "Energy", Politics: "Politics", Economics: "Economics"};
 const groupOptions = {all: "All political groups", ...groups};
@@ -105,6 +109,9 @@ export function Dashboard({ votes }: {votes: Vote[]}) {
   const [metric, setMetric] = useState<Metric>("yes");
   const [query, setQuery] = useState("");
   const [period, setPeriod] = useState<keyof typeof periods>("all");
+  const [scope, setScope] = useState<Scope>("full");
+  const isAnalysis = page === 3;
+  const bothTerms = isAnalysis && scope === "full";
   const filtered = useMemo(() => topic === "all" ? votes : votes.filter(v => v.topics.includes(topic)), [votes, topic]);
   const results = useMemo(() => {
     if (page !== 2) return filtered;
@@ -115,6 +122,10 @@ export function Dashboard({ votes }: {votes: Vote[]}) {
   const activeMetric = group === "NI" && metric === "unity" ? "yes" : metric;
   const selection = { votes: filtered, group, topic };
   function exportResults() {
+    if (isAnalysis) {
+      download(analysisCsv(analysis[scope]), `analysis-${scope}`);
+      return;
+    }
     if (page === 1) {
       const rows = (Object.keys(groups) as Group[]).map(key => {
         const {before, after} = compare(filtered, key);
@@ -141,7 +152,7 @@ export function Dashboard({ votes }: {votes: Vote[]}) {
           )}
         </nav>
         <div className="actions">
-          <Methodology />
+          <Methodology isAnalysis={isAnalysis} />
           <Button className="export" disabled={!results.length} onClick={exportResults}>
             <Download />Export CSV
           </Button>
@@ -153,14 +164,19 @@ export function Dashboard({ votes }: {votes: Vote[]}) {
         <div>
           <div className="title">
             <h1>{pages[page].title}</h1>
-            <span><CalendarDays size={14} />2019 – 2024</span>
+            <span><CalendarDays size={14} />2019 – {bothTerms ? "2026" : "2024"}</span>
           </div>
           <p>{pages[page].description}</p>
         </div>
-        <div className="filters">
+        {isAnalysis ? <div className="switcher scopes" role="group" aria-label="Parliamentary terms">
+          {(Object.keys(scopes) as Scope[]).map(key =>
+            <Button key={key} size="sm" variant="ghost" aria-pressed={scope === key} onClick={() => setScope(key)}>
+              {scopes[key]}
+            </Button>)}
+        </div> : <div className="filters">
           <Picker label="Topic" value={topic} options={topicOptions} change={setTopic} icon={Layers3} />
           {page !== 1 && <Picker label="Political group" value={group} options={groupOptions} change={setGroup} icon={UsersRound} />}
-        </div>
+        </div>}
       </div>
       {page === 0 && <>
         <StatCards {...selection} />
@@ -182,8 +198,9 @@ export function Dashboard({ votes }: {votes: Vote[]}) {
         </div>
         <Results key={`${topic}-${period}-${query}`} votes={results} group={group} />
       </section>}
+      {isAnalysis && <NotebookAnalysis data={analysis[scope]} />}
       <footer><span>Source: <a href="https://howtheyvote.eu/data" target="_blank" rel="noreferrer">HowTheyVote.eu <ArrowUpRight size={13} /></a></span>
-        <span>9th European Parliament · MIAGE 2IS</span>
+        <span>{bothTerms ? "9th & 10th" : "9th"} European Parliament · MIAGE 2IS</span>
       </footer>
     </main>
   </>;

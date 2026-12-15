@@ -1,0 +1,129 @@
+.analysis, .agenda, .breakdown, .alignment-grid {
+  display: grid;
+  gap: var(--gap);
+  font-variant-numeric: tabular-nums;
+}
+.analysis { grid-template-columns: minmax(0, 1fr); }
+.agenda { grid-template-columns: 1.25fr 1fr; }
+.breakdown, .alignment-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.analysis .panel { display: flex; flex-direction: column; }
+.analysis .note { line-height: 1.55; }
+.analysis-key, .analysis-key span, .analysis-tools, .insight, .choice-labels, .choice-labels > span, .correlation-detail, .scale {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.analysis-tools { gap: 14px; }
+.analysis-key { gap: 20px; margin-top: 12px; color: #475875; font-size: 13px; }
+.analysis .switcher button, .scopes button { text-transform: none; }
+.scopes { background: #e8edf6; padding: 4px; border-radius: 10px; }
+.scopes button { height: 33px; padding: 0 16px; font-size: 13px; }
+.analysis .panel-title { min-height: 34px; flex-wrap: wrap; }
+.volume {
+  margin: 40px 4px 50px 48px;
+  font-size: 12px;
+  position: relative;
+  height: 182px;
+  display: flex;
+  flex: 1 0 182px;
+}
+.volume .grid-line { color: #697991; }
+.volume-set {
+  position: relative; display: flex; align-items: flex-end; justify-content: center;
+  width: 33.333%; gap: clamp(7px,1vw,18px);
+}
+.volume-set > div {
+  position: relative;
+  width: min(24%,46px);
+  border-radius: 5px 5px 0 0;
+  transition: height .3s;
+}
+.volume-set > div > span, .volume-set > b {
+  position: absolute; bottom: calc(100% + 5px); left: 50%;
+  transform: translateX(-50%); font-weight: 600; color: #364562;
+}
+.volume-set > b { top: calc(100% + 11px); bottom: auto; font-weight: 500; font-size: 13px; }
+.rings { display: flex; margin: auto 0; padding: 22px 0; justify-content: space-evenly; text-align: center; }
+.rings > div { width: 44%; font-size: 13px; color: var(--muted-ink); }
+.rings b { display: block; color: var(--ink); margin: 12px 0 3px; font-size: 14px; font-weight: 590; }
+.ring, .ring strong { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; }
+.ring { width: min(90%, 150px); margin: auto; }
+.ring strong { width: 76%; background: white; font-size: clamp(21px, 2vw, 28px); letter-spacing: -.045em; font-weight: 650; color: var(--ink); }
+.alignment-grid { margin: 22px 0; gap: 0; }
+.alignment-grid > div:first-child { border-right: 1px solid var(--border); padding-right: 6%; }
+.alignment-grid > div:last-child { padding-left: 6%; }
+.alignment-grid h3 > svg { color: var(--muted-ink); }
+.alignment-grid .bar div { height: 12px; }
+.insight, .correlation-detail {
+  background: #f1f6ff; color: #26457e; font-size: 13px; padding: 12px 14px;
+  border-radius: 9px; line-height: 1.6; gap: 10px;
+}
+.insight svg { flex-shrink: 0; }
+.choice { margin: auto 0; padding: 16px 0; }
+.choice + .choice { border-top: 1px solid var(--border); }
+.choice h3 { margin-bottom: 8px; font-size: 14px; }
+.choice-row { display: grid; align-items: center; grid-template-columns: 43px 1fr auto; gap: 12px; font-size: 12px; color: var(--muted-ink); margin-top: 8px; }
+.stack { display: flex; height: 14px; border-radius: 4px; overflow: hidden; }
+.stack span + span { border-left: 2px solid white; }
+.choice-labels { color: #334363; gap: 10px; font-weight: 550; }
+.choice-labels > span { gap: 4px; }
+.choice-labels .dot { width: 7px; height: 7px; }
+.matrix { display: grid; grid-template-columns: 60px repeat(7,minmax(0,1fr)); gap: 3px; margin: 23px 0 15px; }
+.matrix b { font-size: 11px; color: #566582; font-weight: 540; align-self: center; text-align: center; padding-bottom: 5px; }
+.matrix .contents b { text-align: left; padding: 0; }
+.matrix button, .matrix > span { height: 36px; border-radius: 5px; }
+.matrix button { padding: 0; font-size: 12px; letter-spacing: -.03em; }
+.matrix button:hover, .matrix button[aria-pressed="true"] { outline: 2px solid #1b365e; outline-offset: -2px; }
+.scale { justify-content: center; color: var(--muted-ink); font-size: 11px; }
+.scale i { width: 150px; height: 7px; border-radius: 5px; background: linear-gradient(to right, #2257bd, #f5f7fb, #c0383f); }
+.correlation-detail { margin-top: 14px; flex-wrap: wrap; }
+.correlation-detail b { font-weight: 620; margin-left: auto; }
+@media (max-width: 1190px) {
+  nav { gap: 14px; }
+  .topbar { gap: 19px; }
+  .topbar button { font-size: 13px; }
+  .matrix button { font-size: 11px; }
+  .matrix b { font-size: 10px; }
+}
+@media (max-width: 1050px) {
+  .topbar .method span { display: none; }
+  .breakdown { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 980px) {
+  .topbar { gap: 0; }
+  nav { gap: 26px; }
+  .topbar .method span { display: inline; }
+  .volume-set > div > span { font-size: 10px; }
+}
+@media (max-width: 800px) {
+  .agenda, .alignment-grid { grid-template-columns: minmax(0,1fr); gap: var(--gap); }
+  .alignment-grid > div:first-child { border-right: 0; padding-right: 0; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .alignment-grid > div:last-child { padding-left: 0; }
+  .analysis-tools { flex-wrap: wrap; gap: 6px; }
+  .alignment-grid { margin: 16px 0; }
+}
+@media (max-width: 600px) {
+  nav { gap: 0; }
+  .topbar nav button { font-size: clamp(10px,3vw,12px); padding: 0; }
+  .topbar .method span { display: none; }
+  .volume { margin-left: 32px; margin-right: 0; font-size: 10px; flex-basis: 150px; }
+  .volume .grid-line span { right: calc(100% + 6px); }
+  .volume-set > div { width: 27%; }
+  .volume-set > b { font-size: 12px; }
+  .volume-set > div > span { font-size: 9px; }
+  .rings > div { font-size: 11px; }
+  .analysis .note, .insight, .correlation-detail { font-size: 12px; }
+  .choice-row { grid-template-columns: 42px 1fr; gap: 6px; }
+  .choice-labels { grid-column: 2; }
+  .matrix { gap: 2px; grid-template-columns: 46px repeat(7,minmax(0,1fr)); }
+  .matrix button { font-size: clamp(8px,2.3vw,11px); }
+  .matrix > b { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; justify-self: center; align-self: end; padding: 5px 0 0; }
+  .matrix .contents b { font-size: 9px; }
+}
+@media (max-width: 365px) {
+  .topbar nav button { font-size: 9.5px; }
+  .matrix { gap: 1px; grid-template-columns: 39px repeat(7,minmax(0,1fr)); }
+  .matrix button { font-size: 7px; }
+  .matrix .contents b { font-size: 8px; }
+  .volume-set > div > span { font-size: 8px; }
+}
