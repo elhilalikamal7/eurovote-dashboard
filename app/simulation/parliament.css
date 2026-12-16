@@ -1,0 +1,163 @@
+.mp { min-height: 100dvh; font-variant-numeric: tabular-nums; }
+.mp header > div { min-height: 72px; }
+.mp .brand:hover { text-decoration: none; }
+.mp-shell { width: min(94%, 1040px); margin: clamp(22px, 5vh, 58px) auto; padding-bottom: 32px; }
+.mp-between, .mp-back, .mp-status, .mp-meta, .mp-meta span, .mp-kicker, .mp-entry form > div,
+.mp-seat, .mp-round, .mp-role, .mp-options, .mp-send, .mp-actions, .mp-legend, .mp-legend span,
+.mp-result-head, .mp-counts, .mp-alignment, .mp-alignment span, .mp-loading {
+  display: flex; align-items: center; gap: 9px;
+}
+.mp-between, .mp-round, .mp-result-head { justify-content: space-between; }
+.mp-round, .mp-result-head { flex-wrap: wrap; gap: 16px; }
+.mp-back, .mp-status { color: #435472; font-weight: 550; font-size: 14px; }
+.mp-status i { width: 9px; height: 9px; background: #0ba580; border-radius: 50%; }
+.mp svg { width: 18px; height: 18px; flex-shrink: 0; }
+.mp button { cursor: pointer; min-height: 40px; font-size: 14px; font-weight: 580; padding: 0 16px; }
+.mp button:disabled { cursor: auto; }
+.mp h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.08; letter-spacing: -.045em; }
+.mp h2 { font-size: 21px; }
+.mp p { color: #50617c; line-height: 1.55; text-wrap: pretty; }
+.mp .card { padding: 26px; border-radius: 18px; }
+.mp .mp-primary, .mp-entry button, .mp-entry input { min-height: 50px; font-size: 16px; border-radius: 10px; }
+.mp .mp-primary { padding: 0 24px; }
+.mp-warning { margin-bottom: 20px; padding: 14px 18px; background: #fff1d6; color: #743b09; border-radius: 12px; }
+.mp-loading { justify-content: center; padding: 50px 0; }
+.mp-welcome {
+  display: grid; grid-template-columns: 1.4fr 1fr; align-items: center;
+  padding: 36px 4%; border-radius: 24px; gap: 12px;
+  background: linear-gradient(118deg, #edf4ff 20%, #dceaff 95%);
+  border: 1px solid #d1e1ff;
+}
+.mp-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .095em; color: #2257c9; margin-bottom: 12px; }
+.mp-welcome h1 { font-size: clamp(36px, 5vw, 60px); }
+.mp-welcome p { font-size: clamp(16px, 1.7vw, 19px); margin: 18px 0 24px; max-width: 46ch; color: #364b70; }
+.mp-welcome img { width: 100%; height: auto; }
+.mp-meta { gap: 22px; font-size: 14px; font-weight: 590; color: #224687; }
+.mp-meta span { gap: 7px; }
+.mp-entry, .mp-lobby, .mp-wait { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; }
+.mp-entry { margin: 22px 0; }
+.mp-entry .card { display: flex; flex-direction: column; padding: 30px; }
+.mp-entry h2 svg { width: 24px; height: 24px; color: var(--primary); }
+.mp-entry p { font-size: 15px; margin: 12px 0 24px; flex: 1; }
+.mp-entry input { min-width: 0; font-weight: 650; letter-spacing: .12em; padding-inline: 14px; }
+.mp-entry input::placeholder { letter-spacing: -.01em; font-weight: 450; }
+.mp-entry form button { background: #162d5b; }
+.mp-entry form button:hover { background: #0f234b; }
+.mp .mp-note { font-size: 13px; color: #596a85; text-align: center; margin: 12px auto 0; max-width: 94ch; }
+.mp-lobby { padding-top: 4vh; gap: 5%; align-items: start; }
+.mp-lobby section > p { margin-top: 14px; }
+.mp-code { letter-spacing: .13em; font-size: clamp(42px, 6vw, 72px); font-weight: 740; color: var(--primary); margin: 15px 0; }
+.mp .switcher { background: #e7edf7; padding: 4px; border-radius: 12px; }
+.mp .switcher button { text-transform: none; flex: 1; }
+.mp-lobby .mp-primary { margin-top: 16px; width: 100%; }
+.mp-seats .mp-between { margin-bottom: 10px; }
+.mp-seats .mp-between b { color: var(--primary); font-size: 14px; }
+.mp-seat { min-height: 62px; font-size: 14px; color: #5a6983; border-top: 1px solid #e6ebf3; }
+.mp-seat strong { color: var(--ink); font-weight: 630; }
+.mp-seat em { color: var(--primary); font-style: normal; font-weight: 580; }
+.mp-number { display: inline-grid; place-items: center; background: #2461ce; color: white; font-weight: 680; width: 31px; height: 31px; border-radius: 50%; flex-shrink: 0; }
+.seat-1 { background: #ca404e; }
+.seat-2 { background: #16805c; }
+.seat-3 { background: #253877; }
+.seat-4 { background: #8b56cb; }
+.mp-seat button { margin-left: auto; font-size: 12px; padding-inline: 6px; color: #64728a; }
+.mp-seat svg { margin-left: auto; }
+.mp-in { color: #04805d; }
+.mp-role { color: #243753; background: white; border: 1px solid var(--border); border-radius: 28px; padding: 6px 16px 6px 6px; font-weight: 600; font-size: 15px; }
+.mp-context { margin: 20px 0; padding: 16px 20px; background: #e5efff; color: #224888; font-size: 16px; line-height: 1.55; border-radius: 12px; }
+.mp-context.mp-after { background: #fff2c4; color: #614212; border-left: 5px solid #f0bb2f; }
+.mp-ballot { display: grid; gap: 12px; }
+.mp-ballot .card { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; padding: 18px 22px; }
+.mp-ballot h2 { font-size: 16px; color: #2257d5; }
+.mp-ballot .card:nth-child(2) h2 { color: #08765e; }
+.mp-ballot .card:nth-child(3) h2 { color: #7846c1; }
+.mp-ballot p { color: var(--ink); font-size: 17px; font-weight: 530; margin: 6px 0; line-height: 1.38; }
+.mp-cues { color: #576783; font-size: 13px; }
+.mp-cues b { color: #354763; font-weight: 600; }
+.option-For { --vote: #06815f; --tint: #e5f7f1; }
+.option-Against { --vote: #c4404c; --tint: #fff0ee; }
+.option-Abstain { --vote: #526581; --tint: #f2f5fb; }
+.mp-options button { color: var(--vote); border: 1.5px solid color-mix(in srgb, var(--vote) 38%, white); min-height: 52px; padding: 0 14px; }
+.mp-options button:hover { background: var(--tint); }
+.mp-options button[aria-pressed=true] { background: var(--vote); color: white; border-color: var(--vote); }
+.mp-send { justify-content: flex-end; margin-top: 18px; gap: 18px; font-size: 14px; color: #586a85; }
+.mp-send button:first-child { margin-right: auto; }
+.mp-actions { justify-content: center; margin-top: 14px; color: var(--muted-ink); }
+.mp-wait { align-items: center; }
+.mp-wait section { text-align: center; padding: 28px; }
+.mp-wait section > svg { color: #078464; width: 52px; height: 52px; }
+.mp-wait h2 { justify-content: center; margin: 12px 0; font-size: 25px; }
+.mp-results { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.mp-results .card { padding: 21px; }
+.mp-results .mp-between > span { color: #556786; font-size: 13px; }
+.mp-legend { justify-content: center; gap: 20px; margin: 0 0 14px; color: #425678; font-size: 14px; }
+.mp-legend i { width: 10px; height: 10px; background: var(--vote); border-radius: 50%; }
+.mp-tally { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 14px; }
+.mp-tally .mp-between span { background: #edf1f8; border-radius: 6px; padding: 4px 8px; font-weight: 550; }
+.mp-tally .mp-between .mp-adopted { color: #047754; background: #dcf6ea; }
+.mp-tally p { font-size: 13px; margin-top: 6px; }
+.mp-counts { justify-content: space-between; font-size: 13px; color: #475a74; gap: 4px; }
+.mp-stack { display: flex; height: 16px; border-radius: 5px; gap: 2px; overflow: hidden; margin-block: 12px 8px; }
+.mp-stack span { background: var(--vote); }
+.mp-result-head { margin: 18px 0; font-size: 17px; padding-block: 10px; }
+.mp-result-head b { font-size: 22px; margin-right: 5px; }
+.mp .mp-alignment { margin-top: 16px; justify-content: space-around; padding: 17px; flex-wrap: wrap; gap: 14px; font-size: 15px; }
+.mp-alignment h2 { font-size: 17px; }
+@media (min-width: 761px) and (max-height: 800px) {
+  .mp-shell { margin: 18px auto; padding-bottom: 4px; }
+  .mp-context { margin: 14px 0; padding-block: 12px; }
+  .mp-ballot .card { padding-block: 14px; }
+  .mp-results .card { padding: 16px; }
+  .mp-tally { margin-top: 11px; padding-top: 10px; }
+}
+@media (max-width: 960px) {
+  .mp-shell { margin: 24px auto; }
+  .mp-entry .card, .mp .mp-seats { padding: 20px; }
+  .mp-seat { flex-wrap: wrap; gap: 6px; min-height: 54px; }
+  .mp-results .card { padding: 14px; }
+  .mp-results { gap: 10px; }
+  .mp-ballot .card { padding: 15px; gap: 12px; }
+  .mp-options { gap: 6px; }
+  .mp-options button { flex-direction: column; gap: 6px; min-width: 76px; height: 73px; padding: 0 10px; }
+  .mp-results h2 { font-size: 18px; }
+}
+@media (max-width: 760px) {
+  .mp-shell { width: calc(100% - 32px); }
+  .mp-welcome { grid-template-columns: 1fr; position: relative; padding: 24px; }
+  .mp-welcome img { position: absolute; right: 16px; top: 12px; width: 105px; }
+  .mp-welcome p { margin: 15px 0; }
+  .mp-meta { gap: 14px; font-size: 13px; }
+  .mp-entry, .mp-lobby, .mp-wait, .mp-results { grid-template-columns: 1fr; gap: 14px; }
+  .mp-entry { margin: 14px 0; }
+  .mp-entry p { margin: 8px 0 16px; }
+  .mp-lobby { padding-top: 0; }
+  .mp-round { gap: 12px; }
+  .mp-round .switcher { width: 100%; }
+  .mp header > div { flex-wrap: wrap; padding: 12px 0; }
+  .mp-status { order: 3; width: 100%; font-size: 12px; }
+  .mp-context { font-size: 14px; margin: 12px 0; padding: 12px; }
+  .mp-ballot .card { grid-template-columns: 1fr; gap: 8px; }
+  .mp-ballot p { font-size: 15px; margin-bottom: 2px; }
+  .mp-options button { flex: 1; min-height: 45px; height: auto; min-width: 0; font-size: 13px; padding: 0 3px; flex-direction: row; }
+  .mp-options svg { width: 14px; }
+  .mp-send { position: sticky; bottom: 0; background: #f6f8fc; padding: 10px 0; margin-top: 6px; justify-content: space-between; }
+  .mp-send .mp-primary { font-size: 14px; padding-inline: 14px; }
+  .mp-wait section { padding: 15px; }
+  .mp-result-head { gap: 0; }
+  .mp-results .card { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mp-results .card > .mp-between { grid-column: 1 / -1; }
+  .mp-tally { margin: 0; padding-top: 8px; }
+  .mp-tally .mp-between, .mp-counts { flex-wrap: wrap; }
+  .mp-counts { font-size: 11px; }
+  .mp-tally .mp-between span { font-size: 11px; padding: 3px 4px; }
+  .mp .mp-alignment { gap: 6px; flex-direction: column; }
+}
+@media (max-width: 535px) {
+  .mp-send { flex-wrap: wrap; gap: 5px; }
+  .mp-send button:first-child { order: 1; margin-inline: auto; min-height: 30px; }
+  .mp-welcome img { display: none; }
+  .mp-welcome { padding: 20px; }
+  .mp-meta { gap: 9px; font-size: 12px; }
+  .mp-entry button { font-size: 14px; padding-inline: 12px; }
+  .mp .switcher button { padding-inline: 6px; font-size: 13px; }
+}

@@ -2,9 +2,10 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight, ArrowUpRight, CalendarDays, ChartColumn, ChevronLeft, ChevronRight, Download,
-  Layers3, LayoutGrid, ListFilter, Search, UsersRound,
+  Layers3, LayoutGrid, ListFilter, Search, UsersRound, Vote as Ballot,
 } from "lucide-react";
 import {
   compare, csv, cutoff, dateLabel, groups, metrics, num, pct, summarize,
@@ -173,6 +174,9 @@ export function Dashboard() {
             <Button key={name} variant="ghost" aria-current={page === i ? "page" : undefined}
               onClick={() => navigate(i)}><Icon />{name}</Button>
           )}
+          <Link href="/simulation" className="simulation-link" aria-label="Mini Parliament simulation">
+            <Ballot/> <span>Mini Parliament</span><span>Simulate</span>
+          </Link>
         </nav>
         <div className="actions">
           <Methodology isAnalysis={isAnalysis} />
