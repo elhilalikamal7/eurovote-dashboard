@@ -38,7 +38,7 @@ const stats = [
 
 export function StatCards({ votes, group }: Selection) {
   const total = summarize(votes, group);
-  const quarters: Vote[][] = Array.from({ length: 20 }, () => []);
+  const quarters: Vote[][] = Array.from({ length: 30 }, () => []);
   for (const v of votes) {
     const date = new Date(v.date);
     quarters[(date.getUTCFullYear() - 2019) * 4 + Math.floor(date.getUTCMonth() / 3) - 2].push(v);
@@ -112,7 +112,7 @@ export function Trends({votes, group, metric, change, topic: selected}: TopicSel
         const value = min + step * i;
         return <div className="grid-line" style={{top:`${y(value)}%`}} key={value}><span>{value}%</span></div>;
       })}
-      {[0, 6, 12, 18, 24, 29].map(i =>
+      {[0, 9, 18, 27, 36, 44].map(i =>
         <span key={i} className="x-axis" style={{left:`${x(i)}%`}}>
           {dateLabel(dates[i]).split(" ")[1]} ’{dates[i].slice(2,4)}
         </span>)}
@@ -168,7 +168,7 @@ export function Distribution({ votes, group }: Selection) {
         <Button size="sm" variant="ghost" key={p} aria-pressed={p === period} onClick={() => setPeriod(p)}>{p}</Button>
       )}</div>
     </div>
-    <div className="arc">
+    {!s.cast ? <p className="empty">No votes cast by this group in this period.</p> : <><div className="arc">
       <svg viewBox="0 0 320 166" aria-hidden>
         {dots.map(({x,y}, i) => {
           const share = (i + .5) / dots.length * 100;
@@ -187,11 +187,11 @@ export function Distribution({ votes, group }: Selection) {
         <div key={key} onMouseEnter={() => setHighlight(i)} onMouseLeave={() => setHighlight(null)}>
           <span><Dot color={color}/>{name}</span><span>{num(s[key])}</span><strong>{pct(s.rates[key])}</strong>
         </div>)}
-    </div>
+    </div></>}
   </section>;
 }
 
-const icons = { Energy: Zap, Politics: Globe2, Economics: ChartNoAxesCombined };
+const icons = { Energy: Zap, Politics: Globe2, Economy: ChartNoAxesCombined };
 
 export function Delta({value}: {value: number}) {
   if (!Number.isFinite(value)) return <>—</>;
@@ -219,7 +219,7 @@ export function Comparison({votes, group, metric, topic: selected}: TopicSelecti
             <Delta value={after.rates[metric] - before.rates[metric]} /></h3>
           {[before, after].map((s, i) => <div className="bar" key={i}>
             {i ? "After" : "Before"}
-            <div><span style={{width:`${s.rates[metric]}%`, background:colors[topic], opacity:i ? 1 : .43}} /></div>
+            <div>{Number.isFinite(s.rates[metric]) && <span style={{width:`${s.rates[metric]}%`, background:colors[topic], opacity:i ? 1 : .43}} />}</div>
             <b>{pct(s.rates[metric])}</b>
           </div>)}
           <small>{num(before.calls)} roll calls before · {num(after.calls)} after</small>

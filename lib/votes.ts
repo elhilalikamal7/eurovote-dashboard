@@ -1,10 +1,10 @@
 export const cutoff = "2022-02-24";
-export const topics = ["Energy", "Politics", "Economics"] as const;
+export const topics = ["Energy", "Politics", "Economy"] as const;
 export type Topic = typeof topics[number];
-export const colors = { Energy: "#2864ef", Politics: "#8550e9", Economics: "#0bae90" };
+export const colors = { Energy: "#2864ef", Politics: "#8550e9", Economy: "#0bae90" };
 export const groups = {
   EPP: "EPP", SD: "S&D", RENEW: "Renew Europe", GREEN_EFA: "Greens/EFA",
-  ECR: "ECR", ID: "ID", GUE_NGL: "The Left", NI: "Non-attached",
+  ECR: "ECR", ID: "ID / PfE", GUE_NGL: "The Left", ESN: "ESN", NI: "Non-attached",
 };
 export type Group = keyof typeof groups;
 export type Vote = {
@@ -31,8 +31,10 @@ export const dateLabel = (date: string) => new Date(date).toLocaleDateString("en
 });
 
 export function summarize(votes: Vote[], group: Group | "all") {
-  let yes = 0, no = 0, abstain = 0, missed = 0, aligned = 0, affiliated = 0;
+  let calls = 0, yes = 0, no = 0, abstain = 0, missed = 0, aligned = 0, affiliated = 0;
   for (const vote of votes) {
+    if (group !== "all" && !vote.groups[group]) continue;
+    calls++;
     for (const [code, counts] of Object.entries(vote.groups)) {
       if (group !== "all" && group !== code) continue;
       const [y, n, a, m] = counts;
@@ -51,7 +53,7 @@ export function summarize(votes: Vote[], group: Group | "all") {
     yes: 100 * yes / cast, no: 100 * no / cast, abstain: 100 * abstain / cast,
     turnout: 100 * cast / (cast + missed), unity: 100 * aligned / affiliated,
   };
-  return { calls: votes.length, yes, no, abstain, missed, cast, rates };
+  return { calls, yes, no, abstain, missed, cast, rates };
 }
 
 export type Summary = ReturnType<typeof summarize>;
@@ -63,8 +65,9 @@ export function compare(votes: Vote[], group: Group | "all") {
 }
 
 // Sample on the 24th every two months. Empty intervals add no synthetic votes.
-export const dates = Array.from({length: 30}, (_, i) =>
+export const dates = Array.from({length: 45}, (_, i) =>
   new Date(Date.UTC(2019, 7 + i * 2, 24)).toISOString().slice(0, 10));
+dates[dates.length - 1] = "2026-12-12"; // data release
 
 export function series(votes: Vote[], topic: Topic, group: Group | "all") {
   const rows = votes.filter(v => v.topics.includes(topic));

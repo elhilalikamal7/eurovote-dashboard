@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { ArrowRight, ChartColumn, Globe2, UsersRound } from "lucide-react";
+import { ArrowRight, ChartColumn, Globe2, UsersRound, Flag, Map } from "lucide-react";
 import { alignmentTopics, attributes, periodNames, policies, rate, windows, type Analysis } from "@/lib/analysis";
 import { num, pct } from "@/lib/votes";
 import { Delta, Dot } from "./charts";
 import { Button } from "./ui/button";
 import { Hint, Picker } from "./controls";
+import { GroupsAndCountries, RussiaUkraine } from "./insights";
 
 const periodColors = { before: "#9bbcfb", after: "#245ce5" };
 const positions = [
@@ -168,11 +169,31 @@ function Matrix({ data }: { data: Analysis }) {
   </section>;
 }
 
+const sections = [
+  {label: "Voting patterns", icon: ChartColumn},
+  {label: "Groups & countries", icon: Map},
+  {label: "Russia / Ukraine", icon: Flag},
+];
+
 export function NotebookAnalysis({data}: {data: Analysis}) {
+  const [section, setSection] = useState(0);
+  const total = data.before.rows.Overall.calls + data.after.rows.Overall.calls;
+  const cast = data.before.rows.Overall.cast + data.after.rows.Overall.cast;
   return <div className="analysis">
-    <div className="agenda"><Agenda data={data} /><Related data={data} /></div>
-    <Alignment data={data} />
-    <div className="breakdown"><Choices data={data} /><Matrix data={data} /></div>
-    <p className="note">Analysis by Silla · Term Project MIAGE 2IS. Topic definitions differ from Overview. These comparisons describe voting patterns, not the cause of a change.</p>
+    <div className="analysis-nav">
+      <div role="group" aria-label="Analysis section">
+        {sections.map(({label, icon: Icon},i) => <Button key={label} variant="ghost"
+          aria-pressed={section === i} onClick={() => setSection(i)}><Icon/>{label}</Button>)}
+      </div>
+      <span>{num(total)} topic roll calls · {num(cast)} votes cast</span>
+    </div>
+    {section === 0 && <>
+      <div className="agenda"><Agenda data={data} /><Related data={data} /></div>
+      <Alignment data={data} />
+      <div className="breakdown"><Choices data={data} /><Matrix data={data} /></div>
+    </>}
+    {section === 1 && <GroupsAndCountries data={data}/>}
+    {section === 2 && <RussiaUkraine data={data}/>}
+    <p className="note">Analysis by Silla and Dyland · MIAGE 2IS. These comparisons describe voting patterns, not what caused them.</p>
   </div>;
 }
